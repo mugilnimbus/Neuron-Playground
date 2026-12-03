@@ -71,6 +71,17 @@ uv run --locked --extra cpu python scripts/check.py --device cpu --browser
 
 An absolute environment path lets the Python commands and Playwright child processes use the same environment from different working directories.
 
+## Review dependency updates
+
+Review dependency updates manually in a dedicated change. Keep the resolved versions in `uv.lock` and `web/package-lock.json`.
+
+| Task | Command |
+| --- | --- |
+| Check Python packages for known vulnerabilities | `uv audit --locked` |
+| Check web packages for known vulnerabilities | `npm audit --prefix web` |
+| Verify refreshed dependencies | Run **Checks** with **both** after local checks pass. |
+| Verify GitHub Pages after a build or deployment action update | Run **Deploy demo to GitHub Pages** and open the demo. |
+
 ## Local files
 
 | Path | Contents |

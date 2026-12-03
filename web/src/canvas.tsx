@@ -19,7 +19,7 @@ import type {
   Connection,
   Node,
   NodeProps,
-  NodePositionChange,
+  PositionChange,
   XYPosition,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
@@ -361,11 +361,8 @@ export function Canvas({
           select('')
         }}
         onNodesChange={(changes) => {
-          const sizes = changes.filter(
-            (change) =>
-              change.type === 'dimensions' &&
-              change.dimensions &&
-              !change.id.startsWith('layer:'),
+          const sizes = changes.getByType('dimensions').filter(
+            (change) => change.dimensions && !change.id.startsWith('layer:'),
           )
           if (sizes.length)
             setNodeSizes((previous) => {
@@ -385,13 +382,8 @@ export function Canvas({
               }
               return updated ? next : previous
             })
-          const positions = changes.filter(
-            (
-              change,
-            ): change is NodePositionChange & {
-              position: XYPosition
-            } =>
-              change.type === 'position' &&
+          const positions = changes.getByType('position').filter(
+            (change): change is PositionChange & { position: XYPosition } =>
               change.position !== undefined,
           )
           if (positions.length && !locked) {
