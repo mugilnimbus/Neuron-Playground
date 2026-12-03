@@ -9,10 +9,12 @@ import {
 import {
   Background,
   Controls,
+  getViewportForBounds,
   Handle,
   Panel,
   Position,
   ReactFlow,
+  useNodesInitialized,
   useReactFlow,
 } from '@xyflow/react'
 import type {
@@ -167,8 +169,9 @@ export function Canvas({
   const pendingDrag = useRef<ReadonlyMap<string, XYPosition> | undefined>(undefined)
   useEffect(() => () => cancelAnimationFrame(dragFrame.current ?? 0), [])
   const container = useRef<HTMLDivElement>(null)
-  const fit = useRef(flow.fitView)
-  fit.current = flow.fitView
+  const nodesInitialized = useNodesInitialized()
+  const flowRef = useRef(flow)
+  flowRef.current = flow
   const [fitting, setFitting] = useState(true)
   const fitTimer = useRef<number | undefined>(undefined)
   const fitVersion = useRef(0)
@@ -180,11 +183,22 @@ export function Canvas({
     setFitting(true)
     fitTimer.current = window.setTimeout(() => {
       fitTimer.current = undefined
-      void fit
-        .current({ padding: fitPadding, maxZoom: 1 })
-        .finally(() => {
-          if (version === fitVersion.current) setFitting(false)
-        })
+      const instance = flowRef.current
+      const element = container.current
+      const nodes = instance.getNodes()
+      if (!element || !instance.viewportInitialized || !nodes.length) {
+        setFitting(false)
+        return
+      }
+      // Apply the viewport directly. A queued fit can wait indefinitely for
+      // another node update when it runs alongside React Flow's initial fit.
+      const bounds = instance.getNodesBounds(nodes)
+      const viewport = getViewportForBounds(
+        bounds, element.clientWidth, element.clientHeight, 0.2, 1, fitPadding,
+      )
+      void instance.setViewport(viewport).finally(() => {
+        if (version === fitVersion.current) setFitting(false)
+      })
     }, delay)
   }, [])
   useEffect(() => {
@@ -220,7 +234,7 @@ export function Canvas({
       .join('|'), [graph.layers, graph.nodes, maps])
   useLayoutEffect(() => {
     scheduleFit(80)
-  }, [structureKey, scheduleFit])
+  }, [structureKey, scheduleFit, nodesInitialized, flow.viewportInitialized])
   const [pan, setPan] = useState(false)
   const [multi, setMulti] = useState<string[]>([])
   const [nodeSizes, setNodeSizes] = useState(
@@ -340,8 +354,6 @@ export function Canvas({
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
-        fitView
-        fitViewOptions={{ padding: fitPadding, maxZoom: 1 }}
         nodesDraggable={!locked && !pan}
         nodesConnectable={!locked}
         onNodeClick={(event, n) => {
