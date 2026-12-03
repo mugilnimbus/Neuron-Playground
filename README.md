@@ -4,6 +4,8 @@ What changes when you wire two neurons together?
 
 Create a dataset, connect neuron layers, and inspect each neuron’s response. Paint categorical labels or numeric targets in Dataset Studio. Edit connection weights, biases, and activations without training.
 
+[Open the live browser demo](https://mugilnimbus.github.io/Neuron-Playground/)
+
 ## Run locally
 
 Install Node.js 24 and [uv](https://docs.astral.sh/uv/getting-started/installation/). The local app targets 64-bit Linux and Windows. Clone the repository and open the clone in a terminal.
