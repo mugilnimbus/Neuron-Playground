@@ -9,7 +9,7 @@ cpu = ["torch==2.8.0"]
 cuda = ["torch==2.8.0"]
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1", "pyright>=1.1,<2"]
+dev = ["pytest>=8,<10", "httpx>=0.29.0,<1", "ruff>=0.11,<1", "pyright>=1.1,<2"]
 
 [tool.uv]
 package = false
