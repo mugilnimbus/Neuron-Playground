@@ -11,7 +11,7 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
-    "@xyflow/react": "^12.8.4",
+    "@xyflow/react": "^13.0.3",
     "html-to-image": "^1.11.13",
     "papaparse": "^5.5.3",
     "plotly.js-dist-min": "^3.1.0",
