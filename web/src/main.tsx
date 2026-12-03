@@ -231,6 +231,7 @@ function App() {
   const [projectName, setProjectName] = useState('Untitled project')
   const [nodeMaps, setNodeMaps] = useState<Record<string, string>>({})
   const [prefs, setPrefs] = useState(() => ({ ...initialPrefs, ...readAppearance() }))
+  const appearanceEdited = useRef(false)
   const colors = useMemo(() => plotColors(prefs.palette ?? 'violet', prefs.theme), [prefs.palette, prefs.theme])
   const [tab, setTab] = useState<Tab>('Graphs')
   const [studioOpen, setStudioOpen] = useState(false)
@@ -474,12 +475,14 @@ function App() {
     document.documentElement.dataset.palette = prefs.palette ?? 'violet'
     document.documentElement.dataset.theme = prefs.theme
     colors.forEach((color, i) => document.documentElement.style.setProperty('--plot-color-' + i, color))
+    // Let recovery restore older projects that have no separate appearance entry.
+    if (!ready && !appearanceEdited.current) return
     try {
       localStorage.setItem('neuron-playground-appearance', JSON.stringify({
         theme: prefs.theme, palette: prefs.palette ?? 'violet',
       }))
     } catch { /* Keep controls usable when browser storage is unavailable. */ }
-  }, [prefs.theme, prefs.palette, colors])
+  }, [prefs.theme, prefs.palette, colors, ready])
   function openProject(project: Project, reconnect = false) {
     setProjectId(project.id ?? crypto.randomUUID())
     setProjectName(project.name ?? 'Untitled project')
@@ -489,7 +492,15 @@ function App() {
     else setTab('Graphs')
     setView(project.prefs.view ?? 'all')
     setDesign(layered(project.graph))
-    setPrefs({ ...initialPrefs, ...project.prefs })
+    const browserAppearance = reconnect ? readAppearance() : undefined
+    setPrefs((current) => ({
+      ...initialPrefs,
+      ...project.prefs,
+      ...browserAppearance,
+      ...(reconnect && appearanceEdited.current
+        ? { theme: current.theme, palette: current.palette }
+        : undefined),
+    }))
     setDataset(project.dataset)
     setDatasetDraft(project.datasetDraft ?? project.dataset)
     setSavedDatasets(project.savedDatasets ?? [])
@@ -1228,7 +1239,10 @@ function App() {
           <ThemeSettings
             theme={prefs.theme}
             palette={prefs.palette ?? 'violet'}
-            change={setPreference}
+            change={(key, value) => {
+              appearanceEdited.current = true
+              setPreference(key, value)
+            }}
           />
         </div>
       </header>

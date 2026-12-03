@@ -1765,6 +1765,26 @@ for (const local of [false, true]) {
 }
 
 
+test('browser recovery preserves a newer appearance than the saved workspace', async ({ page }) => {
+  await page.goto('http://127.0.0.1:8767/')
+  await expect(page.getByText('Node maps ready', { exact: true })).toBeVisible()
+  await saveInBrowser(page)
+  await expect(page.getByText(/Project saved in this browser:/)).toBeVisible()
+
+  // Appearance is saved immediately. The full workspace snapshot can be older.
+  await page.addInitScript(() => {
+    localStorage.setItem('neuron-playground-appearance', JSON.stringify({
+      theme: 'light', palette: 'yellow',
+    }))
+  })
+  await page.reload()
+  await expect(page.getByText('Recovered saved workspace.', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Theme settings', exact: true }).click()
+  const popup = page.getByRole('dialog', { name: 'Theme settings', exact: true })
+  await expect(popup.getByRole('radio', { name: 'White', exact: true })).toBeChecked()
+  await expect(popup.getByRole('radio', { name: 'Yellow', exact: true })).toBeChecked()
+})
+
 test('project history controls stay with network tools and routine messages expire', async ({ page }) => {
   await page.goto('http://127.0.0.1:8767/')
   await expect(page.getByText('Node maps ready', { exact: true })).toBeVisible()
