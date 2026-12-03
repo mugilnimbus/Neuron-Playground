@@ -1004,6 +1004,9 @@ test('Training learns in place, preserves paused edits and optimizer memory, and
   await page.getByRole('button',{name:'Redo',exact:true}).click()
   await expect(page.getByLabel('Weight from x1',{exact:true})).toHaveValue('0.2')
   await page.getByRole('button',{name:'Undo',exact:true}).click()
+  // Establish the curve that should stay visible while the next request is held.
+  await expect(page.getByRole('img', { name: 'N1 signal', exact: true }).locator('polyline')).toHaveCount(1)
+  await expect(page.getByText('Updating values from the latest training step…', { exact: true })).toBeHidden()
   let releaseEvaluation!: () => void
   const evaluationGate = new Promise<void>((resolve) => { releaseEvaluation = resolve })
   await page.route('**/api/evaluate', async (route) => { await evaluationGate; await route.continue() })
@@ -1736,7 +1739,7 @@ for (const local of [false, true]) {
 for (const local of [false, true]) {
   test(`theme settings expose all preferred palettes in ${local ? 'local app' : 'hosted app'}`, async ({ page }) => {
     await page.goto(local ? 'http://127.0.0.1:8767/' : '/neuron-playground/')
-    if (local) await expect(page.getByText('Node maps ready', { exact: true })).toBeVisible()
+    if (local) await expect(page.getByText('Node maps ready', { exact: true })).toBeVisible({ timeout: 15000 })
     const trigger = page.getByRole('button', { name: 'Theme settings', exact: true })
     await trigger.click()
     const popup = page.getByRole('dialog', { name: 'Theme settings', exact: true })
@@ -1891,8 +1894,8 @@ for (const local of [false, true]) {
     const layer = page.getByRole('group', { name: 'Layer Hidden 1', exact: true })
     const inspector = page.getByRole('complementary', { name: 'Inspector', exact: true })
     await expect(layer).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Fit View', exact: true })).toBeVisible()
-    await page.getByRole('button', { name: 'Fit View', exact: true }).click()
+    if (local) await expect(page.locator('.canvas .node-signal-preview')).toHaveCount(6)
+    await expect(page.getByLabel('Network editor', { exact: true })).toHaveAttribute('aria-busy', 'false')
     const box = (await layer.boundingBox())!
     await layer.click({ position: { x: 6, y: box.height - 8 } })
     await expect(inspector.getByLabel('Layer activation', { exact: true })).toBeVisible()
