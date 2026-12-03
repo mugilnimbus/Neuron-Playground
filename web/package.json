@@ -1,0 +1,29 @@
+{
+  "name": "neuron-playground-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode demo",
+    "build:demo": "vite build --mode demo --outDir dist/demo",
+    "build:local": "vite build --mode local-app --outDir dist/local",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test ../tests/graph.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.8.4",
+    "html-to-image": "^1.11.13",
+    "papaparse": "^5.5.3",
+    "plotly.js-dist-min": "^3.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  }
+}

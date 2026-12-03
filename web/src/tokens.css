@@ -1,0 +1,316 @@
+/* Original template palettes. Text and control roles are adjusted separately for contrast. */
+:root {
+  --ui-font:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --ui-text-sm: 0.8125rem;
+  --ui-text-md: 0.9375rem;
+  --ui-text-lg: 1.125rem;
+  --ui-title: clamp(2rem, 4vw, 3.25rem);
+  --ui-line: 1.6;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+  --ui-space-8: 64px;
+  --ui-radius: 6px;
+  --ui-radius-control: 999px;
+  --ui-radius-lg: 12px;
+  --ui-control-h: 44px;
+  --ui-reading: 65ch;
+  --ui-shadow: 0 16px 64px #12291c26;
+  --ui-speed: 120ms;
+}
+:root,
+:root[data-palette='violet'][data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-surface: #080808;
+  --ui-subtle: #101010;
+  --ui-text: #f5f3f8;
+  --ui-muted: #a39dab;
+  --ui-border: #2e2938;
+  --ui-control: #6b6772;
+  --ui-accent: #a78bfa;
+  --ui-accent-text: #a78bfa;
+  --ui-secondary: #e879f9;
+  --ui-secondary-text: #e879f9;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #101010;
+  --ui-danger: #ffb7ae;
+  --ui-danger-bg: #3b2524;
+  --ui-success: #a3d7b8;
+  --ui-warning: #efcc8c;
+}
+:root[data-palette='violet'][data-theme='light'] {
+  color-scheme: light;
+  --ui-bg: #f8f7fa;
+  --ui-surface: #ffffff;
+  --ui-subtle: #f1eff5;
+  --ui-text: #18161d;
+  --ui-muted: #6f6978;
+  --ui-border: #ded9e5;
+  --ui-control: #8a878e;
+  --ui-accent: #7c3aed;
+  --ui-accent-text: #7c3aed;
+  --ui-secondary: #c026d3;
+  --ui-secondary-text: #b323c4;
+  --ui-on-accent: #ffffff;
+  --ui-selected: #f1eff5;
+  --ui-danger: #a02e2e;
+  --ui-danger-bg: #fff0ee;
+  --ui-success: #285d49;
+  --ui-warning: #79520f;
+}
+:root[data-palette='graphite'][data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-surface: #080808;
+  --ui-subtle: #101010;
+  --ui-text: #f4f6f8;
+  --ui-muted: #9aa3af;
+  --ui-border: #272d36;
+  --ui-control: #666a70;
+  --ui-accent: #60a5fa;
+  --ui-accent-text: #60a5fa;
+  --ui-secondary: #818cf8;
+  --ui-secondary-text: #818cf8;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #101010;
+  --ui-danger: #ffb7ae;
+  --ui-danger-bg: #3b2524;
+  --ui-success: #a3d7b8;
+  --ui-warning: #efcc8c;
+}
+:root[data-palette='graphite'][data-theme='light'] {
+  color-scheme: light;
+  --ui-bg: #f7f8fa;
+  --ui-surface: #ffffff;
+  --ui-subtle: #f0f2f5;
+  --ui-text: #111318;
+  --ui-muted: #656d79;
+  --ui-border: #dde1e7;
+  --ui-control: #87898d;
+  --ui-accent: #3b82f6;
+  --ui-accent-text: #3069c7;
+  --ui-secondary: #6366f1;
+  --ui-secondary-text: #5a5ddb;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #f0f2f5;
+  --ui-danger: #a02e2e;
+  --ui-danger-bg: #fff0ee;
+  --ui-success: #285d49;
+  --ui-warning: #79520f;
+}
+:root[data-palette='slate'][data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-surface: #080808;
+  --ui-subtle: #101010;
+  --ui-text: #ecf7fa;
+  --ui-muted: #8fa6af;
+  --ui-border: #23333b;
+  --ui-control: #636e74;
+  --ui-accent: #22d3ee;
+  --ui-accent-text: #22d3ee;
+  --ui-secondary: #2dd4bf;
+  --ui-secondary-text: #2dd4bf;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #101010;
+  --ui-danger: #ffb7ae;
+  --ui-danger-bg: #3b2524;
+  --ui-success: #a3d7b8;
+  --ui-warning: #efcc8c;
+}
+:root[data-palette='slate'][data-theme='light'] {
+  color-scheme: light;
+  --ui-bg: #f5f7f8;
+  --ui-surface: #ffffff;
+  --ui-subtle: #edf2f4;
+  --ui-text: #1b2a30;
+  --ui-muted: #616e75;
+  --ui-border: #d5e0e4;
+  --ui-control: #82898b;
+  --ui-accent: #0891b2;
+  --ui-accent-text: #067590;
+  --ui-secondary: #0d9488;
+  --ui-secondary-text: #0b7970;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #edf2f4;
+  --ui-danger: #a02e2e;
+  --ui-danger-bg: #fff0ee;
+  --ui-success: #285d49;
+  --ui-warning: #79520f;
+}
+:root[data-palette='stone'][data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-surface: #080808;
+  --ui-subtle: #101010;
+  --ui-text: #f2f5f3;
+  --ui-muted: #96a19a;
+  --ui-border: #29312c;
+  --ui-control: #696f6b;
+  --ui-accent: #34d399;
+  --ui-accent-text: #34d399;
+  --ui-secondary: #a3e635;
+  --ui-secondary-text: #a3e635;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #101010;
+  --ui-danger: #ffb7ae;
+  --ui-danger-bg: #3b2524;
+  --ui-success: #a3d7b8;
+  --ui-warning: #efcc8c;
+}
+:root[data-palette='stone'][data-theme='light'] {
+  color-scheme: light;
+  --ui-bg: #f6f6f3;
+  --ui-surface: #ffffff;
+  --ui-subtle: #eeeeea;
+  --ui-text: #1c201e;
+  --ui-muted: #646c66;
+  --ui-border: #d9ddd9;
+  --ui-control: #848784;
+  --ui-accent: #059669;
+  --ui-accent-text: #047a55;
+  --ui-secondary: #65a30d;
+  --ui-secondary-text: #497509;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #eeeeea;
+  --ui-danger: #a02e2e;
+  --ui-danger-bg: #fff0ee;
+  --ui-success: #285d49;
+  --ui-warning: #79520f;
+}
+:root[data-palette='amber'][data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-surface: #080808;
+  --ui-subtle: #101010;
+  --ui-text: #f6f3ec;
+  --ui-muted: #a69e90;
+  --ui-border: #312c24;
+  --ui-control: #6f6b66;
+  --ui-accent: #f59e0b;
+  --ui-accent-text: #f59e0b;
+  --ui-secondary: #fb923c;
+  --ui-secondary-text: #fb923c;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #101010;
+  --ui-danger: #ffb7ae;
+  --ui-danger-bg: #3b2524;
+  --ui-success: #a3d7b8;
+  --ui-warning: #efcc8c;
+}
+:root[data-palette='amber'][data-theme='light'] {
+  color-scheme: light;
+  --ui-bg: #f7f6f2;
+  --ui-surface: #ffffff;
+  --ui-subtle: #efede7;
+  --ui-text: #1b1915;
+  --ui-muted: #6f695f;
+  --ui-border: #ddd8cd;
+  --ui-control: #89867f;
+  --ui-accent: #d97706;
+  --ui-accent-text: #9e5704;
+  --ui-secondary: #ea580c;
+  --ui-secondary-text: #b74509;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #efede7;
+  --ui-danger: #a02e2e;
+  --ui-danger-bg: #fff0ee;
+  --ui-success: #285d49;
+  --ui-warning: #79520f;
+}
+:root[data-palette='lime'][data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-surface: #080808;
+  --ui-subtle: #101010;
+  --ui-text: #f4f7f4;
+  --ui-muted: #949894;
+  --ui-border: #2a302a;
+  --ui-control: #666a66;
+  --ui-accent: #a3e635;
+  --ui-accent-text: #a3e635;
+  --ui-secondary: #44de80;
+  --ui-secondary-text: #44de80;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #101010;
+  --ui-danger: #ffb7ae;
+  --ui-danger-bg: #3b2524;
+  --ui-success: #a3d7b8;
+  --ui-warning: #efcc8c;
+}
+:root[data-palette='lime'][data-theme='light'] {
+  color-scheme: light;
+  --ui-bg: #fafafa;
+  --ui-surface: #ffffff;
+  --ui-subtle: #f1f2f1;
+  --ui-text: #151715;
+  --ui-muted: #696e69;
+  --ui-border: #dee1de;
+  --ui-control: #878987;
+  --ui-accent: #65a30d;
+  --ui-accent-text: #4b790a;
+  --ui-secondary: #16a34a;
+  --ui-secondary-text: #117e39;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #f1f2f1;
+  --ui-danger: #a02e2e;
+  --ui-danger-bg: #fff0ee;
+  --ui-success: #285d49;
+  --ui-warning: #79520f;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-speed: 0ms;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:root[data-palette='yellow'][data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-surface: #080808;
+  --ui-subtle: #101010;
+  --ui-text: #faf9ef;
+  --ui-muted: #aaa99a;
+  --ui-border: #323228;
+  --ui-control: #727266;
+  --ui-accent: #ffff00;
+  --ui-accent-text: #ffff00;
+  --ui-secondary: #fde047;
+  --ui-secondary-text: #fde047;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #101010;
+  --ui-danger: #ffb7ae;
+  --ui-danger-bg: #3b2524;
+  --ui-success: #a3d7b8;
+  --ui-warning: #efcc8c;
+}
+:root[data-palette='yellow'][data-theme='light'] {
+  color-scheme: light;
+  --ui-bg: #fafaf5;
+  --ui-surface: #ffffff;
+  --ui-subtle: #f1f0e6;
+  --ui-text: #202016;
+  --ui-muted: #6a695a;
+  --ui-border: #deddd0;
+  --ui-control: #858477;
+  --ui-accent: #ffff00;
+  --ui-accent-text: #776000;
+  --ui-secondary: #eab308;
+  --ui-secondary-text: #776000;
+  --ui-on-accent: #0a0a0a;
+  --ui-selected: #f1f0e6;
+  --ui-danger: #a02e2e;
+  --ui-danger-bg: #fff0ee;
+  --ui-success: #285d49;
+  --ui-warning: #79520f;
+}
