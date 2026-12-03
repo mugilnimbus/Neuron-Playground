@@ -1891,10 +1891,39 @@ for (const local of [false, true]) {
 }
 
 
+test('late heatmap previews keep the viewport fixed during a layer drag', async ({ page }) => {
+  const maps = Promise.withResolvers<void>()
+  await page.route('**/api/evaluate', async (route) => {
+    if (route.request().postDataJSON().features.length > 1)
+      await maps.promise
+    await route.continue()
+  })
+  await page.goto('http://127.0.0.1:8767/')
+  const canvas = page.getByLabel('Network editor', { exact: true })
+  await expect(canvas).toHaveAttribute('aria-busy', 'false')
+  const viewport = canvas.locator('.react-flow__viewport')
+  const originalTransform = await viewport.evaluate((el) => getComputedStyle(el).transform)
+  const title = await canvas.locator('[aria-label="Layer Hidden 1"] .layer-title').boundingBox()
+  const x = title!.x + title!.width / 2
+  const y = title!.y + title!.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  try {
+    await page.mouse.move(x + 40, y + 20, { steps: 10 })
+    maps.resolve()
+    await expect(canvas.locator('.node-signal-preview')).toHaveCount(6)
+    await expect(canvas).toHaveAttribute('aria-busy', 'false')
+    expect(await viewport.evaluate((el) => getComputedStyle(el).transform)).toBe(originalTransform)
+  } finally {
+    maps.resolve()
+    await page.mouse.up()
+  }
+})
+
 for (const local of [false, true]) {
   test(`dragging a layer moves its members together in ${local ? 'local app' : 'hosted app'}`, async ({ page }) => {
     await page.goto(local ? 'http://127.0.0.1:8767/' : '/neuron-playground/')
-    if (local) await expect(page.getByText('Node maps ready', { exact: true })).toBeVisible()
+    if (local) await expect(page.locator('.canvas .node-signal-preview')).toHaveCount(6)
     await expect(page.getByLabel('Network editor', { exact: true })).toHaveAttribute('aria-busy', 'false')
     const layer = page.getByRole('group', { name: 'Layer Hidden 1', exact: true })
     const first = page.getByRole('group', { name: 'Neuron N1', exact: true })

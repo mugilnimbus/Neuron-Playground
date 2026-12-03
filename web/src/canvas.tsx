@@ -173,10 +173,13 @@ export function Canvas({
   const fitTimer = useRef<number | undefined>(undefined)
   const fitVersion = useRef(0)
   const scheduleFit = useCallback((delay: number) => {
+    // Previews and resize events can arrive while a node or layer is in motion.
+    if (pendingDrag.current) return
     const version = ++fitVersion.current
     clearTimeout(fitTimer.current)
     setFitting(true)
     fitTimer.current = window.setTimeout(() => {
+      fitTimer.current = undefined
       void fit
         .current({ padding: fitPadding, maxZoom: 1 })
         .finally(() => {
@@ -406,6 +409,11 @@ export function Canvas({
               } else next.set(id, position)
             }
             if (positions.some(({ dragging }) => dragging)) {
+              if (fitTimer.current !== undefined) {
+                clearTimeout(fitTimer.current)
+                fitTimer.current = undefined
+                setFitting(false)
+              }
               pendingDrag.current = next
               if (dragFrame.current === undefined) {
                 dragFrame.current = requestAnimationFrame(() => {
