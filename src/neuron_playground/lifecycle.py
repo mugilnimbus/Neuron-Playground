@@ -157,34 +157,48 @@ def run_managed(server: Server, runtime: Path, instance: str):
     directory.mkdir(parents=True, exist_ok=True)
     finished = threading.Event()
 
-    def publish(phase: str):
+    # The manager tracks the launched process. On Windows the virtual environment
+    # redirector can own that PID while a separate Python process runs the server.
+    owner_pid: int | None = None
+
+    def publish(phase: str, pid: int):
         _write(
             directory / "heartbeat.json",
             {
                 "instance": instance,
-                "pid": os.getpid(),
+                "pid": pid,
                 "phase": phase,
                 "updated": time.time(),
             },
         )
 
     def monitor():
+        nonlocal owner_pid
         last = 0.0
-        ownership_seen = False
         created = time.monotonic()
         while not finished.wait(0.1):
             try:
                 state = json.loads((runtime / "state.json").read_text(encoding="utf-8"))
-                ownership_seen = True
-                if state.get("instance") != instance or (directory / "stop").exists():
+                pid = state.get("pid")
+                if (
+                    state.get("instance") != instance
+                    or type(pid) is not int
+                    or (owner_pid is not None and owner_pid != pid)
+                ):
                     server.should_exit = True
+                    return
+                owner_pid = pid
+                if (directory / "stop").exists():
+                    server.should_exit = True
+                    return
                 if time.monotonic() - last >= 1:
-                    publish("running" if server.started else "starting")
+                    publish("running" if server.started else "starting", pid)
                     last = time.monotonic()
             except (OSError, ValueError):
                 # Permit the parent to publish ownership after spawning the child.
-                if ownership_seen or time.monotonic() - created > 5:
+                if owner_pid is not None or time.monotonic() - created > 5:
                     server.should_exit = True
+                    return
 
     worker = threading.Thread(target=monitor, daemon=True)
     worker.start()
@@ -193,8 +207,8 @@ def run_managed(server: Server, runtime: Path, instance: str):
     finally:
         finished.set()
         worker.join(timeout=2)
-        if directory.exists():
-            publish("stopped")
+        if owner_pid is not None and directory.exists():
+            publish("stopped", owner_pid)
 
 
 class Application:

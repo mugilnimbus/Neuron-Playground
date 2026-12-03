@@ -1,6 +1,7 @@
 import json
 import shlex
 import socket
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -80,6 +81,36 @@ def test_lifecycle_real_start_duplicate_stop_restart_and_open(tmp_path):
         app.stop()
     assert not (tmp_path / "state.json").exists()
     assert not list(tmp_path.glob("*/heartbeat.json"))
+
+
+def test_lifecycle_recognizes_server_behind_python_redirector(tmp_path, monkeypatch):
+    # launcher.control.start.ready: the tracked child can launch the Python runner.
+    popen = subprocess.Popen
+
+    def redirect_python(command, **kwargs):
+        return popen(
+            [
+                sys.executable,
+                "-c",
+                "import subprocess, sys; sys.exit(subprocess.call(sys.argv[1:]))",
+                *command,
+            ],
+            **kwargs,
+        )
+
+    monkeypatch.setattr(subprocess, "Popen", redirect_python)
+    app = Application(ROOT, tmp_path, timeout=8)
+    try:
+        try:
+            started = app.start(free_port(), browser=False)
+        except LifecycleError as exc:
+            pytest.fail(
+                f"{exc}\n{app.log_file.read_text(encoding='utf-8', errors='replace')}"
+            )
+        assert started["state"] == "running"
+        assert app.status()["pid"] == started["pid"]
+    finally:
+        app.stop()
 
 
 def test_browser_descendant_output_goes_to_log_not_terminal(

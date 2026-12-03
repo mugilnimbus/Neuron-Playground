@@ -20,7 +20,9 @@ def example(name="absolute"):
     assert node is not None, "Install Node.js to exercise the shared fixtures."
     code = f"import {{example}} from './web/src/graph.ts'; console.log(JSON.stringify(example({json.dumps(name)})))"
     return json.loads(
-        subprocess.check_output([node, "--input-type=module", "-e", code], text=True)
+        subprocess.check_output(
+            [node, "--input-type=module", "-e", code], encoding="utf-8"
+        )
     )
 
 
@@ -70,7 +72,9 @@ def test_local_browser_graph_matches_typescript_trace(client):
         return {{graph, features, rows:features.map(evaluator(graph))}};
     }})));"""
     fixtures = json.loads(
-        subprocess.check_output([node, "--input-type=module", "-e", code], text=True)
+        subprocess.check_output(
+            [node, "--input-type=module", "-e", code], encoding="utf-8"
+        )
     )
     for fixture in fixtures:
         response = client.post(
